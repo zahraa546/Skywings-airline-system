@@ -1,0 +1,206 @@
+/* Dark Modern Aesthetic Theme */
+.root {
+    -fx-background-color: #0b1120;
+    -fx-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Glassmorphism Card Container */
+.card-panel {
+    -fx-background-color: #151f32;
+    -fx-background-radius: 12px;
+    -fx-border-color: #1e293b;
+    -fx-border-radius: 12px;
+    -fx-border-width: 1px;
+    -fx-padding: 20px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 15, 0, 0, 8);
+}
+
+/* Typography */
+.header-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.sub-title {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 13px;
+}
+
+.badge-brand {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-character-spacing: 1.5px;
+}
+
+/* Button Variants */
+.btn-primary {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 9px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #0369a1;
+}
+
+.btn-nav {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f1f5f9;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 18px;
+    -fx-cursor: hand;
+}
+
+.btn-nav:hover {
+    -fx-background-color: #334155;
+    -fx-border-color: #38bdf8;
+}
+
+.btn-danger {
+    -fx-background-color: #991b1b;
+    -fx-text-fill: #fecaca;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: #ffffff;
+}
+
+/* Sleek Dark TableView */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+    -fx-border-color: #1e293b;
+    -fx-border-radius: 8px;
+}
+
+/* Header Text (Column Titles) set to bright white */
+.table-view .column-header .label {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: bold;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #0f172a;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-size: 40px;
+}
+
+/* Row Background & Border */
+.table-row-cell {
+    -fx-background-color: #151f32;
+    -fx-border-color: transparent transparent #1e293b transparent;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #1e293b;
+}
+
+.table-row-cell:filled:selected {
+    -fx-background-color: #0284c7;
+}
+
+/* Table Cells: Sets actual cell text to PURE WHITE */
+.table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+/* Selected Cell Text stays white */
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+/* Fix header scrollbar filler box */
+.table-view .filler,
+.table-view .corner {
+    -fx-background-color: #0f172a;
+}
+/* Inputs */
+.text-field, .date-picker {
+    -fx-background-color: #0b1120;
+    -fx-text-fill: #f8fafc;
+    -fx-prompt-text-fill: #475569;
+    -fx-background-radius: 8px;
+    -fx-border-color: #1e293b;
+    -fx-border-radius: 8px;
+    -fx-padding: 8px 12px;
+}
+
+.text-field:focused, .date-picker:focused {
+    -fx-border-color: #38bdf8;
+}
+/* Fix header scrollbar filler box */
+.table-view .filler {
+    -fx-background-color: #0f172a;
+}
+
+.table-view .corner {
+    -fx-background-color: #0f172a;
+}
+/* Transparent scroll container so a ScrollPane wrapping a sidebar/form doesn't
+   introduce its own visible background - it should look like the content just
+   scrolls within the existing card. Prevents buttons from being clipped when
+   the window is short. */
+.transparent-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.transparent-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.transparent-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+
+/* Make every clickable control show a hand cursor, not just the named button classes. */
+.button, .combo-box, .combo-box-base, .toggle-button, .check-box, .hyperlink {
+    -fx-cursor: hand;
+}
+
+/* Chat bubbles */
+.bubble-own {
+    -fx-background-color: #0284c7;
+    -fx-background-radius: 14px;
+    -fx-padding: 8px 14px;
+}
+.bubble-own .label {
+    -fx-text-fill: #ffffff;
+}
+.bubble-other {
+    -fx-background-color: #1e293b;
+    -fx-background-radius: 14px;
+    -fx-padding: 8px 14px;
+}
+.bubble-other .label {
+    -fx-text-fill: #f1f5f9;
+}
+.bubble-admin-tag {
+    -fx-text-fill: #f59e0b;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+}
+.bubble-sender-tag {
+    -fx-text-fill: #38bdf8;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+}
+.bubble-time-tag {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 9px;
+}

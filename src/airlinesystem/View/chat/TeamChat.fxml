@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="700.0" prefWidth="900.0" spacing="15.0"
+      stylesheets="@style.css"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="airlinesystem.View.chat.TeamChatController">
+    <padding>
+        <Insets top="25.0" right="25.0" bottom="25.0" left="25.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <children>
+                <Button onAction="#handleBack" styleClass="btn-nav" text="← Back to Dashboard" />
+                <VBox spacing="2.0">
+                    <Label styleClass="header-title" text="Team Chat" />
+                    <Label styleClass="sub-title" text="Shared channel between Admin and all Employees." />
+                </VBox>
+            </children>
+        </HBox>
+
+        <VBox styleClass="card-panel" spacing="10.0" VBox.vgrow="ALWAYS">
+            <children>
+                <ScrollPane fx:id="scrollPane" fitToWidth="true" styleClass="transparent-scroll" VBox.vgrow="ALWAYS">
+                    <content>
+                        <VBox fx:id="messagesBox" spacing="10.0" />
+                    </content>
+                </ScrollPane>
+
+                <HBox spacing="10.0" alignment="CENTER">
+                    <children>
+                        <TextField fx:id="txtMessage" promptText="Type a message to the team…" HBox.hgrow="ALWAYS" onAction="#handleSend" />
+                        <Button onAction="#handleSend" styleClass="btn-primary" text="Send" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>

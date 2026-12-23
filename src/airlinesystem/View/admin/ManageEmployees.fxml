@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="650.0" prefWidth="900.0" spacing="20.0" 
+      stylesheets="@style.css" 
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="airlinesystem.View.admin.ManageEmployeesController">
+    <padding>
+        <Insets top="30.0" right="30.0" bottom="30.0" left="30.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <children>
+                <Button onAction="#handleBack" styleClass="btn-nav" text="← Back to Dashboard" />
+                <VBox spacing="2.0">
+                    <Label styleClass="header-title" text="Employee Directory" />
+                    <Label styleClass="sub-title" text="Manage staff credentials, details, and system permissions." />
+                </VBox>
+            </children>
+        </HBox>
+
+        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+            <ScrollPane fitToWidth="true" styleClass="transparent-scroll" prefWidth="300.0" HBox.hgrow="NEVER">
+                <content>
+                    <VBox styleClass="card-panel" spacing="12.0">
+                        <children>
+                            <Label styleClass="badge-brand" text="EMPLOYEE DETAILS" />
+                            
+                            <Label text="First Name" styleClass="sub-title"/>
+                            <TextField fx:id="txtFirstName" promptText="Enter first name" />
+                            
+                            <Label text="Last Name" styleClass="sub-title"/>
+                            <TextField fx:id="txtLastName" promptText="Enter last name" />
+                            
+                            <Label text="Username" styleClass="sub-title"/>
+                            <TextField fx:id="txtUsername" promptText="Enter username" />
+                            
+                            <Label text="Password" styleClass="sub-title"/>
+                            <PasswordField fx:id="txtPassword" promptText="Enter password" />
+                            
+                            <VBox VBox.vgrow="ALWAYS" />
+                            
+                            <Button onAction="#handleAdd" styleClass="btn-primary" maxWidth="1.7976931348623157E308" text="Add Employee" />
+                            <Button onAction="#handleUpdate" styleClass="btn-nav" maxWidth="1.7976931348623157E308" text="Edit Selected" />
+                            <Button onAction="#handleDelete" styleClass="btn-danger" maxWidth="1.7976931348623157E308" text="Delete Employee" />
+                            <Button onAction="#handleClear" styleClass="btn-nav" maxWidth="1.7976931348623157E308" text="Clear Form" />
+                        </children>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <VBox styleClass="card-panel" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                <children>
+                    <TableView fx:id="employeeTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="60.0" />
+                            <TableColumn fx:id="colName" text="Name" prefWidth="200.0" />
+                            <TableColumn fx:id="colUsername" text="Username" prefWidth="180.0" />
+                            <TableColumn fx:id="colLastLogin" text="Last Login" prefWidth="180.0" />
+                        </columns>
+                    </TableView>
+                </children>
+            </VBox>
+        </HBox>
+    </children>
+</VBox>

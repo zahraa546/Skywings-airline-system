@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="transparent-scroll"
+      stylesheets="@style.css"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="airlinesystem.View.admin.AdminDashboardController">
+    <content>
+    <VBox fx:id="mainContainer" spacing="20.0">
+    <padding>
+        <Insets top="30.0" right="30.0" bottom="30.0" left="30.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="20.0">
+            <children>
+                <VBox spacing="2.0">
+                    <Label styleClass="badge-brand" text="SKYWINGS" />
+                    <Label fx:id="welcomeLabel" styleClass="header-title" text="Airline Operations Portal" />
+                    <Label styleClass="sub-title" text="Streamline flight dispatching, passenger manifests, and admin controls." />
+                </VBox>
+                <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <Button onAction="#handleLogout" styleClass="btn-danger" text="Sign Out" />
+                </HBox>
+            </children>
+        </HBox>
+
+        <HBox spacing="15.0">
+            <children>
+                <Button onAction="#openManageEmployees" styleClass="btn-nav" text="Manage Employees" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                <Button onAction="#openManagePlanes" styleClass="btn-nav" text="Manage Fleet" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                <Button onAction="#openManageFlights" styleClass="btn-nav" text="Flight Schedules" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                <Button onAction="#openReports" styleClass="btn-nav" text="Fleet &amp; Revenue Report" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+                <Button onAction="#openTeamChat" styleClass="btn-nav" text="Team Chat" HBox.hgrow="ALWAYS" maxWidth="1.7976931348623157E308" />
+            </children>
+        </HBox>
+
+        <VBox styleClass="card-panel" spacing="15.0" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox spacing="2.0">
+                    <Label styleClass="header-title" text="Active Flight Bookings" />
+                    <Label styleClass="sub-title" text="Real-time system reservation record list" />
+                </VBox>
+
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Status:" styleClass="sub-title" />
+                        <ComboBox fx:id="comboStatusFilter" promptText="All" />
+                        <TextField fx:id="txtSearchFilter" promptText="Search passenger name or route…" HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleApplyFilters" styleClass="btn-primary" text="Filter" />
+                        <Button onAction="#handleClearFilters" styleClass="btn-nav" text="Clear" />
+                    </children>
+                </HBox>
+
+ <TableView fx:id="bookingTable" VBox.vgrow="ALWAYS">
+    <columnResizePolicy>
+        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+    </columnResizePolicy>
+    <columns>
+        <TableColumn fx:id="colBookingId" text="ID" />
+        <TableColumn fx:id="colPassengerId" text="Passenger" />
+        <TableColumn fx:id="colEmployeeId" text="Booked By" />
+        <TableColumn fx:id="colFlightId" text="Flight Route" />
+        <TableColumn fx:id="colFlightDateTime" text="Departure" />
+        <TableColumn fx:id="colFlightArrival" text="Arrival" />
+        <TableColumn fx:id="colSeatNumber" text="Seat" />
+        <TableColumn fx:id="colSeatClass" text="Class" />
+        <TableColumn fx:id="colPricePaid" text="Price Paid" />
+        <TableColumn fx:id="colStatus" text="Status" />
+        <TableColumn fx:id="colBookingDate" text="Booking Date" />
+    </columns>
+</TableView>
+
+                <HBox alignment="CENTER_RIGHT">
+                    <Button onAction="#handleCancelBooking" styleClass="btn-danger" text="Cancel Selected Reservation" />
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</VBox>
+    </content>
+</ScrollPane>

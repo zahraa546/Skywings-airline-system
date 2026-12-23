@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="transparent-scroll"
+      stylesheets="@style.css"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="airlinesystem.View.admin.AdminReportController">
+    <content>
+    <VBox spacing="20.0">
+    <padding>
+        <Insets top="30.0" right="30.0" bottom="30.0" left="30.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <children>
+                <Button onAction="#handleBack" styleClass="btn-nav" text="← Back to Dashboard" />
+                <VBox spacing="2.0">
+                    <Label styleClass="header-title" text="Fleet &amp; Revenue Report" />
+                    <Label styleClass="sub-title" text="Seat availability and earnings per aircraft, across all scheduled flights." />
+                </VBox>
+                <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <Button onAction="#handleRefresh" styleClass="btn-primary" text="Refresh" />
+                </HBox>
+            </children>
+        </HBox>
+
+        <HBox spacing="15.0">
+            <children>
+                <VBox styleClass="card-panel" spacing="4.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="badge-brand" text="TOTAL REVENUE" />
+                        <Label fx:id="totalRevenueLabel" styleClass="header-title" text="\$0.00" />
+                    </children>
+                </VBox>
+                <VBox styleClass="card-panel" spacing="4.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="badge-brand" text="SEATS SOLD" />
+                        <Label fx:id="totalSeatsSoldLabel" styleClass="header-title" text="0" />
+                    </children>
+                </VBox>
+                <VBox styleClass="card-panel" spacing="4.0" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="badge-brand" text="SEATS AVAILABLE" />
+                        <Label fx:id="totalSeatsAvailableLabel" styleClass="header-title" text="0" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox styleClass="card-panel" spacing="10.0" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="header-title" text="Seat Availability by Aircraft" />
+                        <Label styleClass="sub-title" text="Sold vs. remaining seats for each plane's flights" />
+                        <BarChart fx:id="seatChart" VBox.vgrow="ALWAYS" legendVisible="true" animated="false" minHeight="420.0">
+                            <xAxis>
+                                <CategoryAxis fx:id="seatChartXAxis" label="Aircraft" />
+                            </xAxis>
+                            <yAxis>
+                                <NumberAxis fx:id="seatChartYAxis" label="Seats" />
+                            </yAxis>
+                        </BarChart>
+                    </children>
+                </VBox>
+
+                <VBox styleClass="card-panel" spacing="10.0" prefWidth="480.0" minWidth="420.0">
+                    <children>
+                        <Label styleClass="header-title" text="Revenue Share by Aircraft" />
+                        <Label styleClass="sub-title" text="Top 5 earners, the rest grouped as Other (hover for details)" />
+                        <PieChart fx:id="revenueChart" VBox.vgrow="ALWAYS"
+                                  legendVisible="true" legendSide="BOTTOM"
+                                  labelsVisible="false" animated="false" minHeight="420.0" />
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+</VBox>
+    </content>
+</ScrollPane>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="transparent-scroll"
+      stylesheets="@style.css"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="airlinesystem.view.employee.NewBookingController">
+    <content>
+    <VBox spacing="20.0">
+    <padding>
+        <Insets top="30.0" right="30.0" bottom="30.0" left="30.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <children>
+                <Button onAction="#handleBack" styleClass="btn-nav" text="← Back" />
+                <VBox spacing="2.0">
+                    <Label styleClass="header-title" text="New Booking" />
+                    <Label styleClass="sub-title" text="Enter passenger details to start a reservation." />
+                </VBox>
+            </children>
+        </HBox>
+
+        <HBox alignment="CENTER" VBox.vgrow="ALWAYS">
+            <children>
+                <VBox styleClass="card-panel" spacing="15.0" maxWidth="700.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <children>
+                                <Button fx:id="uploadPassportButton" onAction="#handleUploadPassport" styleClass="btn-primary" text="📄 Extract from Passport Photo" />
+                                <Label fx:id="ocrStatusLabel" styleClass="sub-title" text="Optional - or just fill in the fields below by hand." wrapText="true" HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+
+                        <Separator />
+
+                        <GridPane hgap="15.0" vgap="10.0">
+                            <children>
+                                <Label text="First Name" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtFirstName" promptText="First name" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                                <Label text="Last Name" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <TextField fx:id="txtLastName" promptText="Last name" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                <Label text="Father's Name" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                <TextField fx:id="txtFatherName" promptText="Father's name (optional)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                                <Label text="Nationality" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                <TextField fx:id="txtNationality" promptText="Nationality" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+                                <Label text="Sex" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                <ComboBox fx:id="comboSex" promptText="Select..." maxWidth="1.7976931348623157E308" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                                <Label text="Date of Birth" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="5" />
+                                <TextField fx:id="txtDateOfBirth" promptText="yyyy-mm-dd (optional)" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+
+                                <Label text="Place of Birth" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                                <TextField fx:id="txtPlaceOfBirth" promptText="Place of birth (optional)" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+
+                                <Label text="Passport Number" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="7" />
+                                <TextField fx:id="txtPassport" promptText="Passport number" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+
+                                <Label text="Passport Issued" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="8" />
+                                <TextField fx:id="txtIssuanceDate" promptText="yyyy-mm-dd (optional)" GridPane.columnIndex="1" GridPane.rowIndex="8" />
+
+                                <Label text="Passport Expires" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="9" />
+                                <TextField fx:id="txtExpiryDate" promptText="yyyy-mm-dd (optional)" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+
+                                <Label text="Email (optional)" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="10" />
+                                <TextField fx:id="txtEmail" promptText="passenger@example.com - for e-ticket delivery" GridPane.columnIndex="1" GridPane.rowIndex="10" />
+
+                                <Label text="Phone (optional)" styleClass="sub-title" GridPane.columnIndex="0" GridPane.rowIndex="11" />
+                                <TextField fx:id="txtPhone" promptText="Phone number" GridPane.columnIndex="1" GridPane.rowIndex="11" />
+                            </children>
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="30.0" />
+                                <ColumnConstraints percentWidth="70.0" />
+                            </columnConstraints>
+                        </GridPane>
+
+                        <Label styleClass="sub-title" wrapText="true"
+                               text="Note: Email and Phone are always entered by hand not Extract By AI." />
+
+                        <VBox VBox.vgrow="ALWAYS" />
+
+                        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                            <children>
+                                <Button onAction="#handleClear" styleClass="btn-nav" text="Clear" />
+                                <Button onAction="#handleContinue" styleClass="btn-primary" text="Continue →" />
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+    </children>
+    </VBox>
+    </content>
+</ScrollPane>

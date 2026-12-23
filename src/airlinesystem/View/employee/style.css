@@ -1,0 +1,211 @@
+/* ==========================================
+   GLOBAL ROOT & FONTS
+   ========================================== */
+.root {
+    -fx-background-color: #080d1a;
+    -fx-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ==========================================
+   HEADER & TYPOGRAPHY
+   ========================================== */
+.header-title {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 26px;
+    -fx-font-weight: 800;
+}
+
+.sub-title {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+}
+
+.badge-brand {
+    -fx-text-fill: #38bdf8;
+    -fx-font-size: 11px;
+    -fx-font-weight: 800;
+    -fx-character-spacing: 1.5px;
+}
+
+/* ==========================================
+   HEADER DECORATION & LINE
+   ========================================== */
+.header-divider-line {
+    -fx-border-color: #1e293b;
+    -fx-border-width: 1px 0 0 0;
+}
+
+/* ==========================================
+   GLASS DASHBOARD CARDS
+   ========================================== */
+.card-panel {
+    -fx-background-color: #0f172a;
+    -fx-background-radius: 16px;
+    -fx-border-color: #1e293b;
+    -fx-border-radius: 16px;
+    -fx-border-width: 1px;
+    -fx-padding: 28px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.5), 16, 0, 0, 6);
+}
+
+/* Interactive Hover for Cards */
+.card-panel:hover {
+    -fx-border-color: #38bdf8;
+    -fx-background-color: #131e36;
+}
+
+/* ==========================================
+   BUTTON DESIGNS
+   ========================================== */
+.btn-primary {
+    -fx-background-color: linear-gradient(to right, #0284c7, #2563eb);
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10px;
+    -fx-padding: 12px 20px;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: linear-gradient(to right, #0369a1, #1d4ed8);
+    -fx-effect: dropshadow(three-pass-box, rgba(56, 189, 248, 0.35), 12, 0, 0, 4);
+}
+
+.btn-danger {
+    -fx-background-color: #1e1b1e;
+    -fx-text-fill: #f87171;
+    -fx-font-weight: 700;
+    -fx-font-size: 12px;
+    -fx-background-radius: 10px;
+    -fx-border-color: #7f1d1d;
+    -fx-border-radius: 10px;
+    -fx-padding: 8px 18px;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #991b1b;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #dc2626;
+}
+/* Transparent scroll container so a ScrollPane wrapping a sidebar/form doesn't
+   introduce its own visible background. Prevents buttons from being clipped
+   when the window is short. */
+.transparent-scroll {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
+.transparent-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.transparent-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 8px;
+}
+
+/* Make every clickable control show a hand cursor, not just the named button classes. */
+.button, .combo-box, .combo-box-base, .toggle-button, .check-box, .hyperlink {
+    -fx-cursor: hand;
+}
+
+/* ==========================================
+   NAV BUTTONS (Back buttons, small nav actions)
+   ========================================== */
+.btn-nav {
+    -fx-background-color: #1e293b;
+    -fx-text-fill: #f1f5f9;
+    -fx-font-weight: 600;
+    -fx-background-radius: 8px;
+    -fx-border-color: #334155;
+    -fx-border-radius: 8px;
+    -fx-padding: 10px 18px;
+    -fx-cursor: hand;
+}
+
+.btn-nav:hover {
+    -fx-background-color: #334155;
+    -fx-border-color: #38bdf8;
+}
+
+/* ==========================================
+   DASHBOARD TILES (big nav cards on Employee/Admin home)
+   ========================================== */
+.dashboard-tile {
+    -fx-background-color: linear-gradient(to bottom right, #0f172a, #131e36);
+    -fx-background-radius: 18px;
+    -fx-border-color: #1e293b;
+    -fx-border-radius: 18px;
+    -fx-border-width: 1px;
+    -fx-padding: 22px 26px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.45), 14, 0, 0, 6);
+    -fx-alignment: center-left;
+    -fx-spacing: 16px;
+}
+
+.dashboard-tile:hover {
+    -fx-border-color: #38bdf8;
+    -fx-background-color: linear-gradient(to bottom right, #131e36, #17233f);
+    -fx-effect: dropshadow(three-pass-box, rgba(56, 189, 248, 0.3), 18, 0, 0, 8);
+    -fx-translate-y: -2px;
+}
+
+.dashboard-tile-icon {
+    -fx-background-color: rgba(56, 189, 248, 0.12);
+    -fx-background-radius: 14px;
+    -fx-min-width: 52px;
+    -fx-min-height: 52px;
+    -fx-max-width: 52px;
+    -fx-max-height: 52px;
+    -fx-alignment: center;
+}
+
+.dashboard-tile-icon-label {
+    -fx-font-size: 22px;
+}
+
+.dashboard-tile-title {
+    -fx-text-fill: #f1f5f9;
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+}
+
+.dashboard-tile-desc {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+}
+
+/* ==========================================
+   WELCOME HEADER WITH FLIGHT PATH ANIMATION
+   ========================================== */
+.welcome-runway {
+    -fx-background-color: transparent;
+}
+
+.runway-line {
+    -fx-border-color: transparent transparent #1e293b transparent;
+    -fx-border-width: 0 0 1px 0;
+    -fx-border-style: segments(4, 5) line-cap round;
+}
+
+.runway-plane {
+    -fx-font-size: 15px;
+}
+
+/* Flight table row tints for non-bookable flights - subtle since this is a
+   dark theme (a solid pastel red/green would clash and hurt readability). */
+.row-departed {
+    -fx-background-color: rgba(248, 113, 113, 0.18);
+}
+.row-departed:selected {
+    -fx-background-color: rgba(248, 113, 113, 0.32);
+}
+.row-completed {
+    -fx-background-color: rgba(74, 222, 128, 0.18);
+}
+.row-completed:selected {
+    -fx-background-color: rgba(74, 222, 128, 0.32);
+}

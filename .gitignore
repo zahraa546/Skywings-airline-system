@@ -1,0 +1,23 @@
+# Java compiled files
+*.class
+
+# Build output
+build/
+dist/
+
+# Private environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE private settings
+nbproject/private/
+.idea/
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<ScrollPane fitToWidth="true" styleClass="transparent-scroll"
+      stylesheets="@style.css"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="airlinesystem.view.employee.EmployeeDashboardController">
+    <content>
+    <VBox spacing="28.0">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <children>
+                <VBox spacing="4.0">
+                    <children>
+                        <Label styleClass="badge-brand" text="SKYWINGS" />
+                        <Label fx:id="welcomeLabel" styleClass="header-title" text="Employee Portal" />
+                        <Label styleClass="sub-title" text="Create bookings and manage your reservations." />
+
+                        <!-- Flight path strip: dashed runway line with a plane icon
+                             that animates flying left-to-right underneath the name. -->
+                        <StackPane fx:id="runwayPane" styleClass="welcome-runway" prefHeight="26.0" minWidth="260.0" maxWidth="420.0">
+                            <children>
+                                <Label styleClass="runway-line" maxWidth="1.7976931348623157E308" StackPane.alignment="CENTER_LEFT" />
+                                <Label fx:id="runwayPlane" styleClass="runway-plane" text="✈" StackPane.alignment="CENTER_LEFT" />
+                            </children>
+                        </StackPane>
+                    </children>
+                </VBox>
+                <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Button onAction="#handleLogout" styleClass="btn-danger" text="Sign Out" />
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <VBox spacing="16.0">
+            <children>
+
+                <HBox onMouseClicked="#openNewBooking" styleClass="dashboard-tile">
+                    <children>
+                        <StackPane styleClass="dashboard-tile-icon">
+                            <children>
+                                <Label styleClass="dashboard-tile-icon-label" text="🛫" />
+                            </children>
+                        </StackPane>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label styleClass="dashboard-tile-title" text="New Booking" />
+                                <Label styleClass="dashboard-tile-desc" text="Search flights and book a seat for a passenger" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox onMouseClicked="#openManageBookings" styleClass="dashboard-tile">
+                    <children>
+                        <StackPane styleClass="dashboard-tile-icon">
+                            <children>
+                                <Label styleClass="dashboard-tile-icon-label" text="📋" />
+                            </children>
+                        </StackPane>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label styleClass="dashboard-tile-title" text="My Bookings" />
+                                <Label styleClass="dashboard-tile-desc" text="View and cancel bookings you have created" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+
+                <HBox onMouseClicked="#openTeamChat" styleClass="dashboard-tile">
+                    <children>
+                        <StackPane styleClass="dashboard-tile-icon">
+                            <children>
+                                <Label styleClass="dashboard-tile-icon-label" text="💬" />
+                            </children>
+                        </StackPane>
+                        <VBox spacing="4.0">
+                            <children>
+                                <Label styleClass="dashboard-tile-title" text="Team Chat" />
+                                <Label styleClass="dashboard-tile-desc" text="Message other employees and admins" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+    </VBox>
+    </content>
+</ScrollPane>

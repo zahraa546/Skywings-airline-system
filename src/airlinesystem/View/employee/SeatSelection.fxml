@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="transparent-scroll"
+      stylesheets="@style.css"
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="airlinesystem.view.employee.SeatSelectionController">
+    <content>
+    <VBox spacing="20.0">
+    <padding>
+        <Insets top="30.0" right="30.0" bottom="30.0" left="30.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <children>
+                <Button onAction="#handleBack" styleClass="btn-nav" text="← Back" />
+                <VBox spacing="2.0">
+                    <Label styleClass="header-title" text="Select a Seat" />
+                    <Label fx:id="flightInfoLabel" styleClass="sub-title" text="Flight: ..." />
+                </VBox>
+            </children>
+        </HBox>
+
+        <VBox styleClass="card-panel" spacing="20.0" VBox.vgrow="ALWAYS">
+            <children>
+                <Label styleClass="sub-title" text="Click on an available seat to select it. Purple = First Class, Amber = Business Class, Blue = Economy." />
+                <Label fx:id="conflictWarningLabel" styleClass="btn-danger" text="" wrapText="true" visible="false" managed="false" />
+                <StackPane VBox.vgrow="ALWAYS">
+                    <children>
+                        <GridPane fx:id="seatGrid" hgap="10.0" vgap="10.0" alignment="CENTER" />
+                    </children>
+                </StackPane>
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <Label text="Selected Seat:" styleClass="sub-title" />
+                        <Label fx:id="selectedSeatLabel" styleClass="header-title" text="None" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button onAction="#handleContinue" styleClass="btn-primary" text="Continue to Passenger" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+    </VBox>
+    </content>
+</ScrollPane>

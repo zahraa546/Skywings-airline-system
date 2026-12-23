@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox prefHeight="650.0" prefWidth="900.0" spacing="20.0" 
+      stylesheets="@style.css" 
+      xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" 
+      fx:controller="airlinesystem.View.admin.ManagePlanesController">
+    <padding>
+        <Insets top="30.0" right="30.0" bottom="30.0" left="30.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="15.0">
+            <children>
+                <Button onAction="#handleBack" styleClass="btn-nav" text="← Back to Dashboard" />
+                <VBox spacing="2.0">
+                    <Label styleClass="header-title" text="Fleet Management" />
+                    <Label styleClass="sub-title" text="Add, modify, and manage aircraft types and passenger capacities." />
+                </VBox>
+            </children>
+        </HBox>
+
+        <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+            <ScrollPane fitToWidth="true" styleClass="transparent-scroll" prefWidth="300.0" HBox.hgrow="NEVER">
+                <content>
+                    <VBox styleClass="card-panel" spacing="15.0">
+                        <children>
+                            <Label styleClass="badge-brand" text="AIRCRAFT DETAILS" />
+                            
+                            <Label text="Aircraft Type / Model" styleClass="sub-title"/>
+                            <TextField fx:id="txtType" promptText="e.g. Boeing 737, Airbus A320" />
+                            
+                            <Label text="Passenger Capacity" styleClass="sub-title"/>
+                            <TextField fx:id="txtCapacity" promptText="e.g. 180" />
+                            
+                            <VBox VBox.vgrow="ALWAYS" />
+                            
+                            <Button onAction="#handleAdd" styleClass="btn-primary" maxWidth="1.7976931348623157E308" text="Add Plane" />
+                            <Button onAction="#handleUpdate" styleClass="btn-nav" maxWidth="1.7976931348623157E308" text="Edit Selected" />
+                            <Button onAction="#handleDelete" styleClass="btn-danger" maxWidth="1.7976931348623157E308" text="Delete Plane" />
+                            <Button onAction="#handleClear" styleClass="btn-nav" maxWidth="1.7976931348623157E308" text="Clear Form" />
+                        </children>
+                    </VBox>
+                </content>
+            </ScrollPane>
+
+            <VBox styleClass="card-panel" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
+                <children>
+                    <TableView fx:id="planeTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="80.0" />
+                            <TableColumn fx:id="colType" text="Type / Model" prefWidth="350.0" />
+                            <TableColumn fx:id="colCapacity" text="Capacity" prefWidth="200.0" />
+                        </columns>
+                    </TableView>
+                </children>
+            </VBox>
+        </HBox>
+    </children>
+</VBox>
